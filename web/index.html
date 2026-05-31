@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Enterprise Knowledge RAG</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="brand-mark">R</div>
+          <div>
+            <h1>企业知识库 RAG</h1>
+            <p>文档问答 · 引用校验 · Trace · 评测</p>
+          </div>
+        </div>
+
+        <section class="panel">
+          <h2>知识库</h2>
+          <div id="docList" class="doc-list"></div>
+        </section>
+
+        <section class="panel">
+          <h2>导入文档</h2>
+          <input id="docTitle" placeholder="文档标题" />
+          <textarea id="docContent" rows="7" placeholder="粘贴制度、FAQ、项目资料..."></textarea>
+          <button id="addDocBtn">导入并切分</button>
+        </section>
+      </aside>
+
+      <section class="workspace">
+        <section class="qa-card">
+          <div class="section-head">
+            <div>
+              <h2>问答工作台</h2>
+              <p>输入问题后，系统会展示答案、引用、置信度和节点 Trace。</p>
+            </div>
+            <button id="evalBtn" class="secondary">运行评测</button>
+          </div>
+          <div class="ask-row">
+            <input id="queryInput" value="Which approval is needed for a 2500 CNY refund?" />
+            <button id="askBtn">提问</button>
+          </div>
+          <div id="answerBox" class="answer-box muted">等待提问...</div>
+        </section>
+
+        <section class="grid">
+          <article class="card">
+            <h3>引用与置信度</h3>
+            <div id="citationBox" class="pill-list"></div>
+          </article>
+          <article class="card">
+            <h3>Trace</h3>
+            <div id="traceBox" class="trace-list"></div>
+          </article>
+        </section>
+
+        <section class="card">
+          <div class="section-head compact">
+            <h3>评测中心</h3>
+            <span id="evalStatus" class="muted">尚未运行</span>
+          </div>
+          <div id="evalBox" class="eval-box"></div>
+        </section>
+
+        <section class="card">
+          <div class="section-head compact">
+            <h3>历史会话</h3>
+            <button id="refreshBtn" class="secondary">刷新</button>
+          </div>
+          <div id="sessionList" class="session-list"></div>
+        </section>
+      </section>
+    </main>
+    <script src="/app.js"></script>
+  </body>
+</html>

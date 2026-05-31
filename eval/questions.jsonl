@@ -1,0 +1,3 @@
+{"query":"Which approval is needed for a 2500 CNY refund?","expected_citation":"doc1:2","expected_terms":["manager approval","finance confirmation"]}
+{"query":"What should happen when retrieval confidence is low?","expected_citation":"doc2:3","expected_terms":["fallback","human review"]}
+{"query":"What logs should sensitive actions record?","expected_citation":"doc1:3","expected_terms":["audit log","operator","tool name"]}
